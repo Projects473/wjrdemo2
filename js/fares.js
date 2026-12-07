@@ -1,13 +1,25 @@
-/* WJR fare list, from 'WJRTT Fares List for Website 2' (28 October 2026).
-   origins: the six pickup areas, in column order.
-   rows: [destination, parish, fares], with one fare per origin:
-     [EC$, US$]  the fare
-     0           destination is in that same area
-     null        no rate listed (shown as "Ask for the rate")
-   To change a price, edit the numbers below and upload this file again. */
+/* WJR Taxi Tours & Auto Rentals: taxi fares, charges and tour prices.
+
+   Wayne changes these on the admin page (admin.html > Rates and prices), which
+   rewrites this file and the prices written on the website pages.
+
+   fees     airport            EC$ added when a taxi trip starts at MBIA airport
+            extraPassenger     EC$ for each passenger above passengersIncluded
+            stop               EC$ for each stop on the way
+   tours    half / full        half day (4 hours) and whole day (7 hours), for 1 to 2 people
+            extra              each additional person
+   origins  the six pickup areas, in column order
+   rows     [destination, parish, fares], one fare per pickup area:
+              [EC$, US$]  the fare for 1 to 2 passengers
+              0           destination is in that same area
+              null        no rate listed (shown as "Ask for the rate")
+   Keep the format (double quotes, no comments inside the braces): the admin page reads it. */
 window.WJR_FARES = {
-  origins: ["Umbrellas / IGA / Wall St. / Coyaba / Siesta", "Secret Harbour", "Mahogany Run / BBC Beach", "Lavo Lanes / Calliste", "MBIA airport / Royalton", "St. George's"],
-  rows: [
+  "updated": "2026-10-28",
+  "fees": {"airport":10,"extraPassenger":10,"passengersIncluded":2,"stop":20},
+  "tours": {"half":{"ec":370,"us":140},"full":{"ec":650,"us":245},"extra":{"ec":26,"us":10}},
+  "origins": ["Umbrellas / IGA / Wall St. / Coyaba / Siesta","Secret Harbour","Mahogany Run / BBC Beach","Lavo Lanes / Calliste","MBIA airport / Royalton","St. George's"],
+  "rows": [
     ["61 West Restaurant","St. George",[[30,12],[50,20],[40,16],[40,16],[50,20],[50,20]]],
     ["Annandale","St. George",[[80,32],[90,36],[80,32],[90,32],[100,40],[60,25]]],
     ["Aquarium Restaurant","St. George",[[50,20],[50,20],[50,20],[30,12],[30,12],[70,28]]],

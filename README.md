@@ -8,8 +8,10 @@ Live at: https://projects473.github.io/wjrdemo2/
 
 - `index.html`: the page
 - `css/styles.css`: all styling. Brand colours are set at the top: Peach `#FFD3AC`, Sky `#97CCF6` and Charcoal `#1E2328`. The hero animation (photo slideshow, rising GRENADA lettering and the Toyota Noah with the WJR logo driving past palm trees by day, and under the moon, stars and street lamps with its headlights on in the charcoal version) is in the Hero section and switches off for visitors who turn on reduced motion. Fonts: Bebas Neue (headings), Kaushan Script (small labels) and Plus Jakarta Sans (text), loaded from Google Fonts.
-- `js/fares.js`: WJR's taxi rates (116 destinations from 6 pickup areas), used by the rate shown in the booking panel. Edit prices here.
-- `js/rentals.js`: rental rates (daily and weekly) and where the bookings file lives on GitHub
+- `js/fares.js`: WJR's taxi rates (116 destinations from 6 pickup areas), the taxi charges (airport pickup, extra passenger, stops) and the tour prices. Wayne changes these on `admin.html` (Rates and prices).
+- `js/rates-admin.js`: used by `admin.html` to save new prices and update every price written on the pages
+- `js/visits.js`: the visitor counter in the footer and on `admin.html`
+- `js/rentals.js`: rental rates (daily and weekly, changed on `admin.html`) and where the bookings file lives on GitHub
 - `admin.html`: Wayne's private bookings page (access key and password, not listed on Google)
 - `data/bookings.json`: the rental bookings Wayne manages on `admin.html` (customer details are encrypted)
 - `SETUP-BOOKINGS.md`: how to connect the bookings page
@@ -33,18 +35,26 @@ The site opens in the white version, where the main brand colour is Peach (Prima
 
 ## Updating rates
 
-Open `js/fares.js`. Each line is one destination, for example:
+Wayne changes every price himself on `admin.html`, in **Rates and prices**:
+
+- **Taxi fares:** choose a pickup area, find the destination and type the EC$ price. The US$ price fills in by itself (EC$60 = US$25, otherwise 40%) and can be changed. Empty both boxes to show "Ask for the rate". Fares are for 1 to 2 passengers.
+- **Taxi charges:** airport pickup (added when the trip starts at MBIA airport; trips to the airport and pickups at Royalton use the listed rate), each extra passenger after 2, and each stop on the way. When a charge is added, the US$ price is worked out from the new EC$ price the same way as the list.
+- **Tours:** half day (4 hours), whole day (7 hours) and each additional person, in EC$ and US$.
+- **Car rentals:** the per-day rate for 1 to 6 days and for 7 days or more, for each car.
+
+**Publish prices** saves `js/fares.js` and `js/rentals.js` on GitHub and updates the prices written on the pages: the tour price boxes, the car cards, the airport fare table, the FAQ answers, page titles, search descriptions and structured data. Prices in the page text are found by the sentence around them; a sentence that has been reworded in the editor so it no longer matches is left as it is. The licence fee (EC$60) and late return fee (EC$40) are ordinary text, changed in **Edit the website**.
+
+`js/fares.js` can still be edited by hand. Keep its format (double quotes, nothing inside the braces but data), because the admin page reads it. Each line is one destination, for example:
 
     ["Grand Etang","St. George",[[90,36],[100,40],[90,36],[100,40],[110,44],[70,28]]]
 
 The six pairs are `[EC$, US$]` from each pickup area, in this order: Umbrellas / IGA / Wall St. / Coyaba / Siesta, Secret Harbour, Mahogany Run / BBC Beach, Lavo Lanes / Calliste, MBIA airport / Royalton, St. George's. Use `0` when the destination is in that same area and `null` when there is no fare yet.
 
-These are the rates for 1 to 2 passengers. The website adds two charges automatically:
+## Visitor counter
 
-- **Airport pickup:** EC$10 when the trip starts at MBIA airport. Trips to the airport, and pickups at Royalton, use the listed rate.
-- **Extra passengers:** EC$10 for each passenger above 2 (3 passengers +EC$10, 4 passengers +EC$20, and so on).
+The footer of every page shows how many visitors the site has had, and `admin.html` shows **Website visitors**: today, this month, all time and the last 14 days. Each phone or computer counts once a day (Grenada time), so moving between pages or reloading does not add to the number. Devices that have signed in to `admin.html` are not counted, and neither are pages opened in the website editor.
 
-When a charge is added, the US$ price is worked out from the new EC$ price the same way as the list (EC$60 = US$25, otherwise 40% of the EC$ price). The charges are set at the top of the taxi section in `js/main.js` (`AIRPORT_FEE`, `EXTRA_PAX_FEE`, `PAX_INCLUDED`).
+The numbers are kept by [Abacus](https://abacus.jasoncameron.dev), a free counting service with no account, under the name `wjrtransport.com` (counters `total`, `d-YYYY-MM-DD` and `m-YYYY-MM`). A counter that is not used for 6 months is removed by the service. If the service cannot be reached, the footer counter stays hidden and the site works as normal. The code is in `js/visits.js`.
 
 ## Rental rates and the availability calendar
 
@@ -57,7 +67,7 @@ Open `js/rentals.js`.
 
 ## Tours
 
-The six tours and their prices are in `index.html` (the Island tours section and the Tour list in the booking bar). Tour prices are set at the top of the tour section in `js/main.js` (`TOUR`): half day (4 hours) EC$370 / US$140, whole day (7 hours) EC$650 / US$245, for 1 to 2 people, plus EC$26 / US$10 for each additional person. The post-tour feedback survey is linked under the tours.
+The six tours are in `index.html` (the Island tours section and the Tour list in the booking bar). Tour prices (half day, whole day and each additional person, for 1 to 2 people) are in `js/fares.js` and are changed on `admin.html` (Rates and prices). The post-tour feedback survey is linked under the tours.
 
 ## Before launch
 

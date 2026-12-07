@@ -129,6 +129,45 @@ html,body{overflow-x:hidden}
 #edFrame{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:560px){.ebar{gap:6px;padding:8px 10px}.ebar b{font-size:20px;width:100%}.ebar .status{font-size:12px}}
 input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-radius:4px;background:#fff}
+/* Website visitors */
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.vstats div{background:var(--soft);border-radius:6px;padding:12px 14px}
+.vstats b{display:block;font-family:var(--head);font-weight:400;font-size:34px;line-height:1;color:var(--peach-d)}
+.vstats span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.vbars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:110px;margin-top:16px}
+.vbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.vbars i{display:block;width:100%;max-width:26px;border-radius:3px 3px 0 0;background:var(--peach);min-height:2px}
+.vbars div.now i{background:var(--peach-d)}
+.vbars small{font-size:10px;color:var(--mute);white-space:nowrap}
+.vbars em{font-style:normal;font-size:10.5px;font-weight:800}
+/* Rates and prices */
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.rtabs button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.rtabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rpanel select,.rpanel .find{width:100%;border:1.5px solid var(--line);border-radius:4px;padding:11px 12px;outline:none;background:#fff}
+.rpanel select:focus,.rpanel .find:focus{border-color:var(--peach-d)}
+.rlist{margin-top:12px;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.rrow{display:grid;grid-template-columns:1fr 92px 92px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+.rrow:first-child{border-top:0}
+.rrow.head{position:sticky;top:0;background:#fff;z-index:1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.rrow b{display:block;font-size:14px;line-height:1.25}
+.rrow small{color:var(--mute);font-size:12px}
+.rrow .same{grid-column:2/4;font-size:12.5px;color:var(--mute);text-align:center}
+.money{position:relative}
+.money::before{content:attr(data-cur);position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--mute);pointer-events:none}
+.money input{width:100%;border:1.5px solid var(--line);border-radius:4px;padding:9px 8px 9px 34px;outline:none;background:#fff;font-weight:700;text-align:right}
+.money input:focus{border-color:var(--peach-d)}
+.money input.chg{border-color:var(--ok);background:#F0FAF4}
+.money input.bad{border-color:var(--red);background:#FDECE8}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.rbox{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.rbox h4{margin:0 0 2px;font-size:15px}
+.rbox p{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+.rbox .two{gap:8px}
+.rbox label{margin:6px 0 4px}
+.rfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rfoot .sp{flex:1}
+@media (max-width:560px){.vstats b{font-size:28px}.vbars small{font-size:8.5px}.vbars em{font-size:9px}.rrow{grid-template-columns:1fr 78px 78px;gap:6px;padding:8px}.money input{padding-left:30px}.rpanel[data-rp="taxi"]>.two{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -231,6 +270,47 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
       <div class="gal" id="galItems"></div>
     </section>
 
+    <section class="card list" id="visCard">
+      <div class="lh"><h3>Website visitors</h3><button type="button" class="mini" id="visRefresh">Refresh</button></div>
+      <div class="vstats"><div><b id="vToday">-</b><span>Today</span></div><div><b id="vMonth">-</b><span>This month</span></div><div><b id="vTotal">-</b><span>All time</span></div></div>
+      <div class="vbars" id="vBars" aria-label="Visitors each day for the last 14 days"></div>
+      <p class="status" id="visNote">Each phone or computer is counted once a day. Your own devices are not counted once you have signed in here. The all-time total also shows at the bottom of every page of the website.</p>
+    </section>
+
+    <section class="card list" id="rateCard">
+      <div class="lh"><h3>Rates and prices</h3><span class="status" id="rateWhen"></span></div>
+      <p class="status">Change any price, then press <b>Publish prices</b>. The booking bar, the price boxes, the airport fare table and every sentence on the website that mentions that price are updated together.</p>
+      <div class="rtabs" role="tablist" id="rtabs">
+        <button type="button" role="tab" data-rt="taxi" aria-selected="true">Taxi fares</button>
+        <button type="button" role="tab" data-rt="fees" aria-selected="false">Taxi charges</button>
+        <button type="button" role="tab" data-rt="tours" aria-selected="false">Tours</button>
+        <button type="button" role="tab" data-rt="cars" aria-selected="false">Car rentals</button>
+      </div>
+      <div class="rpanel" data-rp="taxi">
+        <div class="two">
+          <div><label for="rtFrom">Pickup area</label><select id="rtFrom"></select></div>
+          <div><label for="rtFind">Find a destination</label><input class="find" id="rtFind" type="search" placeholder="Type a name, e.g. Grand Etang" autocomplete="off"></div>
+        </div>
+        <div class="rlist" id="rtList"></div>
+        <p class="status">Fares for 1 to 2 passengers, from the pickup area above (the same fare is used for the trip back). The US$ price fills in by itself from the EC$ price (EC$60 = US$25, otherwise 40%); you can change it. Empty both boxes to show "Ask for the rate".</p>
+      </div>
+      <div class="rpanel" data-rp="fees" hidden>
+        <div class="rgrid" id="rtFees"></div>
+        <p class="status">These are added to the taxi fare in the booking bar. Fares to the airport, and pickups at Royalton, do not have the airport charge.</p>
+      </div>
+      <div class="rpanel" data-rp="tours" hidden><div class="rgrid" id="rtTours"></div></div>
+      <div class="rpanel" data-rp="cars" hidden>
+        <div class="rgrid" id="rtCars"></div>
+        <p class="status">The 1 to 6 day rate is per day for rentals of up to 6 days; the 7 day rate is per day for rentals of 7 days or more. The booking estimate on this page uses the new rates straight away.</p>
+      </div>
+      <div class="rfoot">
+        <span class="status" id="rtCount">No changes yet</span><div class="sp"></div>
+        <button type="button" class="btn btn-line btn-sm" id="rtUndo" disabled>Undo changes</button>
+        <button type="button" class="btn btn-peach btn-sm" id="rtSave" disabled>Publish prices</button>
+      </div>
+      <div class="msg" id="rtMsg" role="status"></div>
+    </section>
+
     <details class="card list more">
       <summary>Change password</summary>
       <form id="pinForm">
@@ -255,13 +335,15 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
     <button type="button" class="btn btn-peach btn-sm" id="edSave" disabled>Publish</button>
     <button type="button" class="btn btn-sm" id="edClose">Close</button>
   </div>
-  <div class="ehelp" id="edHelp">Tap any text with a dotted outline to change it. Tap a photo to replace it. Prices in the booking calculator are set by Savvy Tech.</div>
+  <div class="ehelp" id="edHelp">Tap any text with a dotted outline to change it. Tap a photo to replace it. To change prices, close the editor and use Rates and prices.</div>
   <div class="bgstrip" id="edStrip" hidden></div>
   <iframe id="edFrame" title="Website page being edited"></iframe>
   <input type="file" id="edFile" accept="image/*" hidden>
 </div>
 
-<script src="js/rentals.js"></script>
+<script src="js/rentals.js?v=202612071400"></script>
+<script src="js/rates-admin.js?v=202612071400"></script>
+<script src="js/visits.js?v=202612071400"></script>
 <script>
 (function () {
   var R = window.WJR_RENTALS, G = R.github || {};
@@ -439,7 +521,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
       return unseal(k, file.check).then(function () { key = k; return decryptAll(); }, function () { throw new Error('Wrong password'); });
     }).then(function () { fetchAccess().then(function (a) { if (!a) saveAccess(pin); }); openApp(); }).catch(function (err) { fail(err, m); $('pin').value = ''; });
   });
-  function openApp() { $('pin').value = $('pin2').value = ''; $('loginMsg').textContent = ''; show('app'); render(); synced(); galInit(); }
+  function openApp() { $('pin').value = $('pin2').value = ''; $('loginMsg').textContent = ''; show('app'); render(); synced(); galInit(); visInit(); rtInit(); }
   $('logout').addEventListener('click', function () { key = null; bookings = []; if (!ls('wjr-gh-token')) { ss('wjr-gh-token', null); token = ''; } start(); });
   $('refresh').addEventListener('click', function () {
     $('sync').textContent = 'Refreshing...';
@@ -857,7 +939,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
   function edOpen(page) {
     ed.page = page; ed.doc = null; ed.imgs = {};
     $('edPage').textContent = PAGE_NAMES[page] || page;
-    edMsg('Tap any text with a dotted outline to change it. Tap a photo to replace it. Prices in the booking calculator are set by Savvy Tech.');
+    edMsg('Tap any text with a dotted outline to change it. Tap a photo to replace it. To change prices, close the editor and use Rates and prices.');
     $('edStrip').hidden = true; $('edBg').hidden = true; $('edCount').textContent = 'Loading...'; $('edSave').disabled = $('edUndo').disabled = true;
     // Show the page in English while editing.
     try {
@@ -991,7 +1073,180 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
       edMsg('Published. The live website shows the changes in about 1 to 2 minutes (refresh the page to see them).', 'ok');
     }).catch(function (e) { ed.busy = false; edCount(); edMsg(e.message === 'auth' ? 'The access key was refused. Ask Savvy Tech for a new one.' : (e.message === 'Failed to fetch' ? 'No connection. Check the internet and press Publish again.' : e.message), 'err'); });
   });
-  window.addEventListener('beforeunload', function (e) { if (!$('editor').hidden && edCount()) { e.preventDefault(); e.returnValue = ''; } });
+  // ---------- Website visitors (counted by js/visits.js) ----------
+  function visDays(n) {
+    var t = WJRVisits.today().split('-'), base = Date.UTC(+t[0], +t[1] - 1, +t[2]), out = [];
+    for (var i = n - 1; i >= 0; i--) out.push(new Date(base - i * DAY).toISOString().slice(0, 10));
+    return out;
+  }
+  function visLoad() {
+    if (!window.WJRVisits) return;
+    var days = visDays(14), today = days[13], fmt = function (n) { return n.toLocaleString('en-US'); };
+    $('visNote').className = 'status';
+    Promise.all([WJRVisits.get('total'), WJRVisits.get('m-' + today.slice(0, 7))].concat(days.map(function (d) { return WJRVisits.get('d-' + d); })))
+      .then(function (v) {
+        var per = v.slice(2), top = Math.max.apply(null, per.concat([1]));
+        $('vTotal').textContent = fmt(v[0]); $('vMonth').textContent = fmt(v[1]); $('vToday').textContent = fmt(per[13]);
+        $('vBars').innerHTML = per.map(function (n, i) {
+          var d = new Date(days[i] + 'T12:00:00Z'), lab = i === 13 ? 'Today' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+          return '<div' + (i === 13 ? ' class="now"' : '') + ' title="' + lab + ': ' + n + '"><em>' + (n || '') + '</em><i style="height:' + Math.round(n / top * 72) + 'px"></i><small>' + (i % 2 && i !== 13 ? '' : lab) + '</small></div>';
+        }).join('');
+      })
+      .catch(function () { $('visNote').className = 'status err'; $('visNote').textContent = 'The visitor numbers could not be loaded just now. Press Refresh to try again.'; });
+  }
+  function visInit() { ls('wjr-no-count', '1'); visLoad(); }
+  $('visRefresh').addEventListener('click', visLoad);
+
+  // ---------- Rates and prices: js/fares.js, js/rentals.js and the prices written on the pages ----------
+  var rt = { data: null, cars: null, orig: null, origCars: null, col: 4, busy: false, ready: false };
+  var RT_PAGES = Object.keys(PAGE_NAMES);
+  function rtSrc(j) { return dec.decode(unb64(j.content.replace(/\s/g, ''))); }
+  function rtVal(inp) { var v = inp.value.trim(); return v === '' ? null : (/^\d{1,5}$/.test(v) ? +v : NaN); }
+  function rtLoad() {
+    $('rtMsg').className = 'msg'; $('rtMsg').textContent = 'Loading prices...';
+    return Promise.all([ghGet('js/fares.js'), ghGet('js/rentals.js')]).then(function (r) {
+      if (!r[0] || !r[1]) throw new Error('The price files were not found on GitHub.');
+      rt.data = WJRRates.readFares(rtSrc(r[0]));
+      rt.cars = WJRRates.readRentals(rtSrc(r[1])).cars.map(function (c) { return { id: c.id, name: c.name, option: c.option, daily: c.daily, weekly: c.weekly }; });
+      rt.orig = JSON.stringify(rt.data); rt.origCars = JSON.stringify(rt.cars); rt.ready = true;
+      $('rtMsg').textContent = ''; rtWhen(); rtDraw();
+    }).catch(function (e) { $('rtMsg').className = 'msg err'; $('rtMsg').textContent = e.message === 'auth' ? 'The access key was refused. Ask Savvy Tech for a new one.' : 'Prices could not be loaded (' + e.message + '). Press Refresh at the top to try again.'; });
+  }
+  function rtWhen() {
+    var u = rt.data && rt.data.updated;
+    $('rateWhen').textContent = u ? 'Last changed ' + new Date(u + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+  }
+  function money(cur, key, val, orig) {
+    return '<span class="money" data-cur="' + cur + '"><input inputmode="numeric" data-k="' + key + '" value="' + (val === null || val === undefined ? '' : val) + '"' +
+      (orig !== undefined && orig !== val ? ' class="chg"' : '') + ' aria-label="' + cur + '"></span>';
+  }
+  function rtDraw() {
+    if (!rt.ready) return;
+    var o = JSON.parse(rt.orig), oc = JSON.parse(rt.origCars), d = rt.data;
+    $('rtFrom').innerHTML = d.origins.map(function (n, i) { return '<option value="' + i + '"' + (i === rt.col ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+    rtList();
+    var F = d.fees, OF = o.fees;
+    function box(title, note, body) { return '<div class="rbox"><h4>' + title + '</h4>' + (note ? '<p>' + note + '</p>' : '') + body + '</div>'; }
+    $('rtFees').innerHTML =
+      box('Airport pickup', 'Added when the trip starts at MBIA airport', money('EC$', 'fee.airport', F.airport, OF.airport)) +
+      box('Extra passenger', 'For each passenger after the first ' + F.passengersIncluded, money('EC$', 'fee.extraPassenger', F.extraPassenger, OF.extraPassenger)) +
+      box('Stop on the way', 'For each stop, e.g. at IGA before the hotel', money('EC$', 'fee.stop', F.stop, OF.stop));
+    var T = d.tours, OT = o.tours;
+    function pair(k, p, op) { return '<div class="two"><div><label>EC$</label>' + money('EC$', 'tour.' + k + '.ec', p.ec, op.ec) + '</div><div><label>US$</label>' + money('US$', 'tour.' + k + '.us', p.us, op.us) + '</div></div>'; }
+    $('rtTours').innerHTML =
+      box('Half day (4 hours)', 'Gardens and St. George\'s tours, for 1 to 2 people', pair('half', T.half, OT.half)) +
+      box('Whole day (7 hours)', 'Waterfalls, Chocolate Rum and Round de Island, for 1 to 2 people', pair('full', T.full, OT.full)) +
+      box('Each additional person', 'Added for each person after the first 2, up to 5', pair('extra', T.extra, OT.extra));
+    $('rtCars').innerHTML = rt.cars.map(function (c, i) {
+      return box(esc(c.name), '', '<div class="two"><div><label>1 to 6 days</label>' + money('EC$', 'car.' + i + '.daily', c.daily, oc[i].daily) + '</div><div><label>7 days or more</label>' + money('EC$', 'car.' + i + '.weekly', c.weekly, oc[i].weekly) + '</div></div>');
+    }).join('');
+    rtCount();
+  }
+  function rtList() {
+    var d = rt.data, o = JSON.parse(rt.orig), col = rt.col, q = $('rtFind').value.trim().toLowerCase(), h = '<div class="rrow head"><span>Destination</span><span>EC$</span><span>US$</span></div>', n = 0;
+    d.rows.forEach(function (r, i) {
+      if (q && r[0].toLowerCase().indexOf(q) < 0 && r[1].toLowerCase().indexOf(q) < 0) return;
+      var f = r[2][col], of = o.rows[i] ? o.rows[i][2][col] : null; n++;
+      h += '<div class="rrow"><div><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></div>' + (f === 0
+        ? '<span class="same">Same area as the pickup</span>'
+        : money('EC$', 'fare.' + i + '.0', f ? f[0] : null, of ? of[0] : null) + money('US$', 'fare.' + i + '.1', f ? f[1] : null, of ? of[1] : null)) + '</div>';
+    });
+    $('rtList').innerHTML = n ? h : h + '<p class="empty-list" style="padding:12px">No destination matches "' + esc(q) + '".</p>';
+  }
+  function rtChanges() {
+    var n = 0, o = JSON.parse(rt.orig), oc = JSON.parse(rt.origCars), d = rt.data, J = JSON.stringify;
+    d.rows.forEach(function (r, i) { r[2].forEach(function (f, c) { if (J(f) !== J(o.rows[i][2][c])) n++; }); });
+    ['airport', 'extraPassenger', 'stop'].forEach(function (k) { if (d.fees[k] !== o.fees[k]) n++; });
+    ['half', 'full', 'extra'].forEach(function (k) { if (J(d.tours[k]) !== J(o.tours[k])) n++; });
+    rt.cars.forEach(function (c, i) { if (c.daily !== oc[i].daily || c.weekly !== oc[i].weekly) n++; });
+    return n;
+  }
+  function rtBad() { return document.querySelectorAll('#rateCard input.bad').length; }
+  function rtCount() {
+    var n = rt.ready ? rtChanges() : 0, bad = rtBad();
+    $('rtCount').textContent = bad ? 'Check the price marked in red' : (n ? n + (n === 1 ? ' price changed' : ' prices changed') + ', not published yet' : 'No changes yet');
+    $('rtSave').disabled = !n || !!bad || rt.busy; $('rtUndo').disabled = !n || rt.busy;
+    return n;
+  }
+  $('rtabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rt]'); if (!b) return;
+    $('rtabs').querySelectorAll('[data-rt]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('#rateCard [data-rp]').forEach(function (p) { p.hidden = p.dataset.rp !== b.dataset.rt; });
+  });
+  $('rtFrom').addEventListener('change', function () { rt.col = +this.value; rtList(); });
+  $('rtFind').addEventListener('input', rtList);
+  $('rateCard').addEventListener('input', function (e) {
+    var inp = e.target, k = inp.dataset && inp.dataset.k; if (!k || !rt.ready) return;
+    var v = rtVal(inp), p = k.split('.'), d = rt.data, bad = v !== v || (v === null && p[0] !== 'fare') || v === 0;
+    inp.classList.toggle('bad', !!bad);
+    if (!bad) {
+      if (p[0] === 'fee') d.fees[p[1]] = v;
+      else if (p[0] === 'tour') d.tours[p[1]][p[2]] = v;
+      else if (p[0] === 'car') rt.cars[+p[1]][p[2]] = v;
+      else if (p[0] === 'fare') {
+        var row = d.rows[+p[1]][2], f = row[rt.col], ec, us, other = $('rtList').querySelector('[data-k="fare.' + p[1] + '.' + (p[2] === '0' ? 1 : 0) + '"]');
+        if (p[2] === '0') {            // EC$ typed: fill in the US$ price
+          ec = v; us = v === null ? null : WJRRates.usFor(v);
+          if (other) { other.value = us === null ? '' : us; other.classList.remove('bad'); }
+        } else {
+          ec = f ? f[0] : null; us = v;
+          if (ec === null && v !== null) { inp.classList.add('bad'); rtCount(); return; }   // US$ without an EC$ price
+        }
+        row[rt.col] = ec === null ? null : [ec, us === null ? WJRRates.usFor(ec) : us];
+        var o = JSON.parse(rt.orig).rows[+p[1]][2][rt.col];
+        [inp, other].forEach(function (x) { if (x) { var j = +x.dataset.k.split('.')[2], cur = row[rt.col] ? row[rt.col][j] : null; x.classList.toggle('chg', (o ? o[j] : null) !== cur); } });
+        rtCount(); return;
+      }
+      var parts = k.split('.'), base = parts[0] === 'car' ? JSON.parse(rt.origCars)[+parts[1]][parts[2]] : parts[0] === 'fee' ? JSON.parse(rt.orig).fees[parts[1]] : JSON.parse(rt.orig).tours[parts[1]][parts[2]];
+      inp.classList.toggle('chg', base !== v);
+    }
+    rtCount();
+  });
+  $('rtUndo').addEventListener('click', function () {
+    rt.data = JSON.parse(rt.orig); rt.cars = JSON.parse(rt.origCars);
+    $('rtMsg').className = 'msg'; $('rtMsg').textContent = 'Changes undone.'; rtDraw();
+  });
+  // Read a file from GitHub, change it, and save it back (tries again if it changed in the meantime).
+  function rtWrite(path, fn, message, tries) {
+    tries = tries || 0;
+    return ghGet(path).then(function (j) {
+      if (!j) throw new Error(path + ' was not found on GitHub.');
+      var src = rtSrc(j), out = fn(src);
+      if (out === src) return false;
+      return ghPut(path, b64(enc.encode(out)), j.sha, message).then(function () { return true; });
+    }).catch(function (e) { if (e.conflict && tries < 3) return rtWrite(path, fn, message, tries + 1); throw e; });
+  }
+  $('rtSave').addEventListener('click', function () {
+    if (rt.busy || !rtCount()) return;
+    rt.busy = true; rtCount();
+    var m = $('rtMsg'), d = JSON.parse(JSON.stringify(rt.data)), cars = JSON.parse(JSON.stringify(rt.cars)), stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
+    d.updated = window.WJRVisits ? WJRVisits.today() : new Date().toISOString().slice(0, 10);
+    function bust(src) { return src.replace(/(js\/(?:fares|rentals)\.js)\?v=\d+/g, '$1?v=' + stamp); }
+    var steps = [
+      ['js/fares.js', function () { return WJRRates.faresFile(d); }, 'Taxi fares, charges and tour prices updated'],
+      ['js/rentals.js', function (src) { return WJRRates.patchRentals(src, cars); }, 'Car rental rates updated']
+    ].concat(RT_PAGES.map(function (p) {
+      return [p, function (src) { return bust(WJRRates.syncPage(src, d, cars)); }, 'Prices updated: ' + PAGE_NAMES[p]];
+    }));
+    var i = 0;
+    function next() {
+      if (i >= steps.length) return Promise.resolve();
+      var s = steps[i++]; m.className = 'msg'; m.textContent = 'Publishing... (' + i + ' of ' + steps.length + ')';
+      return rtWrite(s[0], s[1], s[2]).then(next);
+    }
+    next().then(function () {
+      rt.data = d; rt.orig = JSON.stringify(d); rt.origCars = JSON.stringify(cars); rt.busy = false;
+      cars.forEach(function (c) { var x = carObj(c.id); if (x) { x.daily = c.daily; x.weekly = c.weekly; } });   // booking estimates on this page
+      rtWhen(); rtDraw(); if (typeof estimate === 'function') estimate();
+      m.className = 'msg ok'; m.textContent = 'Published. The new prices show on the website within a few minutes (refresh the page to see them).';
+    }).catch(function (e) {
+      rt.busy = false; rtCount(); m.className = 'msg err';
+      m.textContent = e.message === 'auth' ? 'The access key was refused. Ask Savvy Tech for a new one.' : (e.message === 'Failed to fetch' ? 'No connection. Check the internet and press Publish prices again.' : e.message + ' Press Publish prices again.');
+    });
+  });
+  function rtInit() { if (!rt.ready) rtLoad(); }
+  $('refresh').addEventListener('click', function () { if (!rt.busy && (!rt.ready || !rtChanges())) { rt.ready = false; rtLoad(); } visLoad(); });
+  window.addEventListener('beforeunload', function (e) { if ((!$('editor').hidden && edCount()) || (rt.ready && rtChanges())) { e.preventDefault(); e.returnValue = ''; } });
 })();
 </script>
 </body>

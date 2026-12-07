@@ -328,6 +328,10 @@ footer{position:relative;overflow:hidden;isolation:isolate;background:#171b1f}
 .f-col a:hover{color:var(--sky)}
 .f-bottom{margin-top:56px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 26px;font-size:14px;color:var(--mute)}
 .f-bottom a{color:#fff;font-weight:700}
+/* Visitor counter in the footer (js/visits.js) */
+.visits{display:inline-flex;align-items:center;gap:7px}
+.visits b{font-weight:800}
+.visits svg{opacity:.8}
 
 /* Rental rates on the car cards */
 .rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}

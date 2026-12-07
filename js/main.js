@@ -33,7 +33,9 @@
   // Wayne's list gives fares from 6 pickup areas (columns) to every destination (rows). The same fare
   // applies in reverse, so any listed place can be the pickup or the drop-off. "MBIA airport / Royalton"
   // is split so the EC$10 airport pickup charge only applies to pickups at the airport itself.
-  var AIRPORT_FEE = 10, EXTRA_PAX_FEE = 10, PAX_INCLUDED = 2, MAX_PAX = 5, STOP_FEE = 20, OTHER = 'other';   // EC$20 for each stop on the way   // one vehicle holds 5; bigger groups get a quote
+  // Charges come from js/fares.js (set on the admin page); the numbers here are only a fallback.
+  var FEE = F.fees || {}, num = function (v, d) { return typeof v === 'number' ? v : d; };
+  var AIRPORT_FEE = num(FEE.airport, 10), EXTRA_PAX_FEE = num(FEE.extraPassenger, 10), PAX_INCLUDED = num(FEE.passengersIncluded, 2), MAX_PAX = 5, STOP_FEE = num(FEE.stop, 20), OTHER = 'other';   // EC$20 for each stop on the way   // one vehicle holds 5; bigger groups get a quote
   var fromSel = $('txFrom'), toSel = $('txTo'), paxSel = $('txPax');
   // destinations that sit inside a pickup area use that area's column too
   var AREA_OF = { 'MBIA (Airport)': 4, 'Royalton Hotel': 4, "St. George's": 5, 'Secret Harbour': 1, 'Mahogany Run': 2, 'Calliste / Lavo Lanes': 3, 'Umbrellas': 0, 'Siesta Hotel': 0, 'Real Value IGA Supermarket': 0 };
@@ -168,7 +170,9 @@
   })();
 
   // ---------- Tour prices: half day or whole day for 1 to 2 people, plus EC$26 / US$10 per extra person ----------
-  var TOUR = { half: { label: 'Half day (4 hours)', ec: 370, us: 140 }, full: { label: 'Whole day (7 hours)', ec: 650, us: 245 }, extraEc: 26, extraUs: 10, included: 2 };
+  // Tour prices come from js/fares.js (set on the admin page); the numbers here are only a fallback.
+  var TP = F.tours || {}, TH = TP.half || { ec: 370, us: 140 }, TF = TP.full || { ec: 650, us: 245 }, TX = TP.extra || { ec: 26, us: 10 };
+  var TOUR = { half: { label: 'Half day (4 hours)', ec: TH.ec, us: TH.us }, full: { label: 'Whole day (7 hours)', ec: TF.ec, us: TF.us }, extraEc: TX.ec, extraUs: TX.us, included: 2 };
   // Each tour has one length: Gardens and St. George's are half days, the others whole days
   var TOUR_LEN = { 'Gardens': 'half', "St. George's": 'half', 'Waterfalls': 'full', 'Chocolate Rum': 'full', 'Round de Island': 'full' }, tourBtn = document.querySelector('#p-tours button[type="submit"]');
   // "Custom tour": the guest designs their own tour and gets a quote; Length is not used
