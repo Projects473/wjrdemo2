@@ -89,14 +89,21 @@
     field.querySelector('.other-back').addEventListener('click', function () { field.classList.remove('is-other'); sel.value = sel === fromSel ? AIRPORT : ''; inp.value = ''; updateFareOut(); sel.focus(); });
     inp.addEventListener('input', updateFareOut);
   });
-  var currentTab = 'taxi', rideBtn = document.querySelector('#p-taxi button[type="submit"]');
+  var currentTab = 'taxi', rideBtn = document.querySelector('#p-taxi button[type="submit"]'), mailLabel = document.querySelector('#mailBtn span');
+  // Listed fare shown: the guest books the ride. No fare (place not on the list, same area, big group): they ask for a quote.
+  function setTaxiButtons(book) {
+    rideBtn.textContent = book ? 'Book the Ride via WhatsApp' : 'Request a Quote via WhatsApp';
+    mailLabel.textContent = currentTab === 'taxi' && book ? 'Book the Ride by Email' : 'Request Quote by Email';
+  }
   function updateFareOut() {
     var out = $('fareOut');
+    if (currentTab !== 'taxi') setTaxiButtons(false);
     if (currentTab === 'rentals') { updateRentalOut(); return; }
     if (currentTab === 'tours') { updateTourOut(); return; }
     var other = fromSel.value === OTHER || toSel.value === OTHER;
-    if (toSel.value === '' ) { out.textContent = 'Choose where you are going to see the rate'; return; }
+    if (toSel.value === '' ) { setTaxiButtons(false); out.textContent = 'Choose where you are going to see the rate'; return; }
     var q = quote(fromSel.value, toSel.value, +paxSel.value);
+    setTaxiButtons(!!q.ec);
     if (q.ec) { out.innerHTML = '<span>Your rate</span><b>EC$' + q.ec + '</b><em>US$' + q.us + '</em>'; }
     else {
       out.innerHTML = (q.big ? 'For groups larger than 5 persons, send us your trip details and we will reply with a quote.' : q.base === 0 ? 'Same area: send us the trip for a quote.' : (other ? 'Not on our list? Send us the trip and WJR Taxi Tours &amp; Auto Rentals will reply with a quote.' : 'This trip is not on our rate list yet. Send it to us for a quote.')) + '';
@@ -115,7 +122,7 @@
       $('book').scrollIntoView({ behavior: 'smooth' });
     });
   });
-  $('destCount').textContent = F.rows.length;
+  $('destCount').textContent = F.rows.filter(function (r) { return r[2].some(function (f) { return f && f[0]; }); }).length;   // destinations with at least one set rate
   // "Get a taxi there" buttons (Other activities): open the Taxi tab with that destination.
   // Other pages link here as ./?taxi=Mt.%20Parnassus#book to do the same.
   function taxiTo(name, scroll) {

@@ -8,7 +8,7 @@ Live at: https://projects473.github.io/wjrdemo2/
 
 - `index.html`: the page
 - `css/styles.css`: all styling. Brand colours are set at the top: Peach `#FFD3AC`, Sky `#97CCF6` and Charcoal `#1E2328`. The hero animation (photo slideshow, rising GRENADA lettering and the Toyota Noah with the WJR logo driving past palm trees by day, and under the moon, stars and street lamps with its headlights on in the charcoal version) is in the Hero section and switches off for visitors who turn on reduced motion. Fonts: Bebas Neue (headings), Kaushan Script (small labels) and Plus Jakarta Sans (text), loaded from Google Fonts.
-- `js/fares.js`: WJR's taxi rates (116 destinations from 6 pickup areas), the taxi charges (airport pickup, extra passenger, stops) and the tour prices. Wayne changes these on `admin.html` (Rates and prices).
+- `js/fares.js`: WJR's taxi rates (118 destinations from 6 pickup areas), the taxi charges (airport pickup, extra passenger, stops) and the tour prices. Wayne changes these on `admin.html` (Rates and prices).
 - `js/rates-admin.js`: used by `admin.html` to save new prices and update every price written on the pages
 - `js/visits.js`: the visitor counter in the footer and on `admin.html`
 - `js/rentals.js`: rental rates (daily and weekly, changed on `admin.html`) and where the bookings file lives on GitHub
@@ -38,6 +38,7 @@ The site opens in the white version, where the main brand colour is Peach (Prima
 Wayne changes every price himself on `admin.html`, in **Rates and prices**:
 
 - **Taxi fares:** choose a pickup area, find the destination and type the EC$ price. The US$ price fills in by itself (EC$60 = US$25, otherwise 40%) and can be changed. Empty both boxes to show "Ask for the rate". Fares are for 1 to 2 passengers.
+- **Taxi destinations:** **+ Add a destination** adds a new place (name, parish and the fare from each of the six pickup areas). **Edit** on any destination changes its name or parish, shows all six fares together, and has **Remove destination**. A pickup area left empty shows "Ask for the rate", and guests are asked to request a quote for that trip. New and moved destinations are placed A to Z in their parish. Destinations that are also pickup areas in the booking bar (the airport, Royalton, St. George's, Secret Harbour, Mahogany Run, Calliste / Lavo Lanes, Umbrellas, Siesta Hotel, Real Value IGA) keep their name and cannot be removed, because `js/main.js` uses those names. Destinations that a card or button on the website links to (`data-dest`, `data-taxi-to`) cannot be removed; if renamed, those links are updated when prices are published. The "destinations" counts on the pages are updated too.
 - **Taxi charges:** airport pickup (added when the trip starts at MBIA airport; trips to the airport and pickups at Royalton use the listed rate), each extra passenger after 2, and each stop on the way. When a charge is added, the US$ price is worked out from the new EC$ price the same way as the list.
 - **Tours:** half day (4 hours), whole day (7 hours) and each additional person, in EC$ and US$.
 - **Car rentals:** the per-day rate for 1 to 6 days and for 7 days or more, for each car.

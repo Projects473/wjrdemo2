@@ -69,6 +69,7 @@
     if (!f || !f[0]) return null;
     var ec = f[0] + d.fees.airport; return { ec: ec, us: d.fees.airport ? usFor(ec) : f[1] };
   }
+  function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
   function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   // The airport fare table on grenada-airport-taxi/: one row per destination, grouped by parish.
@@ -93,7 +94,9 @@
 
   var APOS = "(?:'|&#x27;|&#39;)";
   // Put the current prices into a page's HTML. Returns the new HTML.
-  function syncPage(src, d, cars) {
+  // renames: { old destination name: new name }, so buttons and cards that open the booking bar
+  // with a destination (data-dest, data-taxi-to) follow a renamed destination.
+  function syncPage(src, d, cars, renames) {
     var T = d.tours, fee = d.fees, minDaily = Math.min.apply(null, cars.map(function (c) { return c.daily; }));
     var anse = fromAirport(d, 'Umbrellas'), town = fromAirport(d, "St. George's"), pr = range(d, cars);
     function two(re, p) { if (p) src = src.replace(re, function (m, a, b) { return a + p.ec + b + p.us; }); }
@@ -130,6 +133,17 @@
     one(/(The fare is EC\$)\d+( less, because the airport pickup)/g, fee.airport);
     src = src.replace(/("priceRange": "EC\$)\d+( to EC\$)\d+/g, function (m, a, b) { return a + pr[0] + b + pr[1]; });
     src = src.replace(/(<table class="rate-table">[\s\S]*?<tbody>)[\s\S]*?(<\/tbody>)/, function (m, a, b) { return a + airportTable(d) + b; });
+
+    // Destinations: how many have a set rate, and links to renamed ones
+    var count = d.rows.filter(function (r) { return r[2].some(function (f) { return f && f[0]; }); }).length;
+    one(/(<b id="destCount">)\d+(<\/b>)/g, count);
+    one(/(to )\d+( destinations across Grenada)/g, count);
+    Object.keys(renames || {}).forEach(function (old) {
+      var to = attr(renames[old]);
+      [old, attr(old), escH(old)].forEach(function (n) {
+        src = src.split('data-dest="' + n + '"').join('data-dest="' + to + '"').split('data-taxi-to="' + n + '"').join('data-taxi-to="' + to + '"');
+      });
+    });
     return src;
   }
 

@@ -147,7 +147,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
 .rpanel select,.rpanel .find{width:100%;border:1.5px solid var(--line);border-radius:4px;padding:11px 12px;outline:none;background:#fff}
 .rpanel select:focus,.rpanel .find:focus{border-color:var(--peach-d)}
 .rlist{margin-top:12px;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px}
-.rrow{display:grid;grid-template-columns:1fr 92px 92px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+.rrow{display:grid;grid-template-columns:1fr 92px 92px 58px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
 .rrow:first-child{border-top:0}
 .rrow.head{position:sticky;top:0;background:#fff;z-index:1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
 .rrow b{display:block;font-size:14px;line-height:1.25}
@@ -165,9 +165,21 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
 .rbox p{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
 .rbox .two{gap:8px}
 .rbox label{margin:6px 0 4px}
+.rbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.redit{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:8px 0;font-weight:800;font-size:12px;cursor:pointer;width:100%}
+.redit:hover,.redit:focus-visible{border-color:var(--peach-d);outline:none}
+.rrow .tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#F0FAF4;color:var(--ok);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.rrow.just{background:#FFF6EE;transition:background 1.5s}
+.dform{margin-top:12px;border-color:var(--peach-d);border-width:1.5px;background:#FFFCF9}
+.dform .rrow{grid-template-columns:1fr 92px 92px;border-top:1px solid var(--line);padding:7px 0;background:transparent}
+.dform .rrow.head{position:static;background:transparent}
+.dform select,.dform input[type=text]{background:#fff}
+.dform .note{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.dact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.dact .sp{flex:1}
 .rfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .rfoot .sp{flex:1}
-@media (max-width:560px){.vstats b{font-size:28px}.vbars small{font-size:8.5px}.vbars em{font-size:9px}.rrow{grid-template-columns:1fr 78px 78px;gap:6px;padding:8px}.money input{padding-left:30px}.rpanel[data-rp="taxi"]>.two{grid-template-columns:1fr;gap:0}}
+@media (max-width:560px){.vstats b{font-size:28px}.vbars small{font-size:8.5px}.vbars em{font-size:9px}.rrow{grid-template-columns:1fr 70px 70px 48px;gap:6px;padding:8px}.dform .rrow{grid-template-columns:1fr 78px 78px}.money input{padding-left:30px}.rpanel[data-rp="taxi"]>.two{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -279,7 +291,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
 
     <section class="card list" id="rateCard">
       <div class="lh"><h3>Rates and prices</h3><span class="status" id="rateWhen"></span></div>
-      <p class="status">Change any price, then press <b>Publish prices</b>. The booking bar, the price boxes, the airport fare table and every sentence on the website that mentions that price are updated together.</p>
+      <p class="status">Change any price, or add, edit and remove taxi destinations, then press <b>Publish prices</b>. The booking bar, the price boxes, the airport fare table and every sentence on the website that mentions that price are updated together.</p>
       <div class="rtabs" role="tablist" id="rtabs">
         <button type="button" role="tab" data-rt="taxi" aria-selected="true">Taxi fares</button>
         <button type="button" role="tab" data-rt="fees" aria-selected="false">Taxi charges</button>
@@ -291,8 +303,10 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
           <div><label for="rtFrom">Pickup area</label><select id="rtFrom"></select></div>
           <div><label for="rtFind">Find a destination</label><input class="find" id="rtFind" type="search" placeholder="Type a name, e.g. Grand Etang" autocomplete="off"></div>
         </div>
+        <div class="rbar"><span class="status" id="rtTotal"></span><button type="button" class="btn btn-line btn-sm" id="rtAdd">+ Add a destination</button></div>
+        <div class="rbox dform" id="rtDest" hidden></div>
         <div class="rlist" id="rtList"></div>
-        <p class="status">Fares for 1 to 2 passengers, from the pickup area above (the same fare is used for the trip back). The US$ price fills in by itself from the EC$ price (EC$60 = US$25, otherwise 40%); you can change it. Empty both boxes to show "Ask for the rate".</p>
+        <p class="status">Press <b>Edit</b> on a destination to change its name or parish, see its fares from every pickup area, or remove it. Fares for 1 to 2 passengers, from the pickup area above (the same fare is used for the trip back). The US$ price fills in by itself from the EC$ price (EC$60 = US$25, otherwise 40%); you can change it. Empty both boxes to show "Ask for the rate".</p>
       </div>
       <div class="rpanel" data-rp="fees" hidden>
         <div class="rgrid" id="rtFees"></div>
@@ -341,9 +355,9 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
   <input type="file" id="edFile" accept="image/*" hidden>
 </div>
 
-<script src="js/rentals.js?v=202612071400"></script>
-<script src="js/rates-admin.js?v=202612071400"></script>
-<script src="js/visits.js?v=202612071400"></script>
+<script src="js/rentals.js?v=202612101100"></script>
+<script src="js/rates-admin.js?v=202612101100"></script>
+<script src="js/visits.js?v=202612101100"></script>
 <script>
 (function () {
   var R = window.WJR_RENTALS, G = R.github || {};
@@ -1098,7 +1112,11 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
   $('visRefresh').addEventListener('click', visLoad);
 
   // ---------- Rates and prices: js/fares.js, js/rentals.js and the prices written on the pages ----------
-  var rt = { data: null, cars: null, orig: null, origCars: null, col: 4, busy: false, ready: false };
+  var rt = { data: null, cars: null, orig: null, origCars: null, col: 4, busy: false, ready: false, src: [], used: {}, form: null };
+  // rt.src[i]: where row i was in the published list (-1 for a destination added here), so changes can be counted and undone.
+  // Destinations that are also pickup areas in the booking bar (js/main.js, AREA_OF): their name and parish stay as they are.
+  var RT_AREA_ROWS = ['MBIA (Airport)', 'Royalton Hotel', "St. George's", 'Secret Harbour', 'Mahogany Run', 'Calliste / Lavo Lanes', 'Umbrellas', 'Siesta Hotel', 'Real Value IGA Supermarket'];
+  var RT_PARISHES = ['St. George', 'St. David', 'St. Andrew', 'St. Patrick', 'St. Mark', 'St. John', 'Carriacou', 'Petite Martinique'];
   var RT_PAGES = Object.keys(PAGE_NAMES);
   function rtSrc(j) { return dec.decode(unb64(j.content.replace(/\s/g, ''))); }
   function rtVal(inp) { var v = inp.value.trim(); return v === '' ? null : (/^\d{1,5}$/.test(v) ? +v : NaN); }
@@ -1108,9 +1126,22 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
       if (!r[0] || !r[1]) throw new Error('The price files were not found on GitHub.');
       rt.data = WJRRates.readFares(rtSrc(r[0]));
       rt.cars = WJRRates.readRentals(rtSrc(r[1])).cars.map(function (c) { return { id: c.id, name: c.name, option: c.option, daily: c.daily, weekly: c.weekly }; });
-      rt.orig = JSON.stringify(rt.data); rt.origCars = JSON.stringify(rt.cars); rt.ready = true;
-      $('rtMsg').textContent = ''; rtWhen(); rtDraw();
+      rt.orig = JSON.stringify(rt.data); rt.origCars = JSON.stringify(rt.cars); rt.ready = true; rtResetSrc(); rt.form = null;
+      $('rtMsg').textContent = ''; rtWhen(); rtDraw(); rtFindUsed();
     }).catch(function (e) { $('rtMsg').className = 'msg err'; $('rtMsg').textContent = e.message === 'auth' ? 'The access key was refused. Ask Savvy Tech for a new one.' : 'Prices could not be loaded (' + e.message + '). Press Refresh at the top to try again.'; });
+  }
+  function rtResetSrc() { rt.src = rt.data.rows.map(function (r, i) { return i; }); }
+  function rtOrigRow(i) { var s = rt.src[i]; return s >= 0 ? JSON.parse(rt.orig).rows[s] : null; }
+  // Destinations linked from a button or card on the website (data-dest, data-taxi-to): they can be renamed but not removed.
+  function rtFindUsed() {
+    rt.used = {};
+    RT_PAGES.forEach(function (p) {
+      ghGet(p).then(function (j) {
+        if (!j) return;
+        var src = rtSrc(j), re = /data-(?:dest|taxi-to)="([^"]+)"/g, m;
+        while ((m = re.exec(src))) { var n = m[1].replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&'); (rt.used[n] = rt.used[n] || []).indexOf(PAGE_NAMES[p]) < 0 && rt.used[n].push(PAGE_NAMES[p]); }
+      }).catch(function () {});
+    });
   }
   function rtWhen() {
     var u = rt.data && rt.data.updated;
@@ -1143,28 +1174,121 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
     rtCount();
   }
   function rtList() {
-    var d = rt.data, o = JSON.parse(rt.orig), col = rt.col, q = $('rtFind').value.trim().toLowerCase(), h = '<div class="rrow head"><span>Destination</span><span>EC$</span><span>US$</span></div>', n = 0;
+    var d = rt.data, col = rt.col, q = $('rtFind').value.trim().toLowerCase(), h = '<div class="rrow head"><span>Destination</span><span>EC$</span><span>US$</span><span></span></div>', n = 0;
     d.rows.forEach(function (r, i) {
       if (q && r[0].toLowerCase().indexOf(q) < 0 && r[1].toLowerCase().indexOf(q) < 0) return;
-      var f = r[2][col], of = o.rows[i] ? o.rows[i][2][col] : null; n++;
-      h += '<div class="rrow"><div><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></div>' + (f === 0
+      var or = rtOrigRow(i), f = r[2][col], of = or ? or[2][col] : null; n++;
+      var tag = !or ? '<span class="tag">New</span>' : (or[0] !== r[0] ? '<span class="tag">Renamed</span>' : (or[1] !== r[1] ? '<span class="tag">Moved</span>' : ''));
+      h += '<div class="rrow" data-i="' + i + '"><div><b>' + esc(r[0]) + tag + '</b><small>' + esc(r[1]) + '</small></div>' + (f === 0
         ? '<span class="same">Same area as the pickup</span>'
-        : money('EC$', 'fare.' + i + '.0', f ? f[0] : null, of ? of[0] : null) + money('US$', 'fare.' + i + '.1', f ? f[1] : null, of ? of[1] : null)) + '</div>';
+        : money('EC$', 'fare.' + i + '.0', f ? f[0] : null, or ? (of ? of[0] : null) : undefined) + money('US$', 'fare.' + i + '.1', f ? f[1] : null, or ? (of ? of[1] : null) : undefined)) +
+        '<button type="button" class="redit" data-row="' + i + '" aria-label="Edit ' + esc(r[0]) + '">Edit</button></div>';
     });
     $('rtList').innerHTML = n ? h : h + '<p class="empty-list" style="padding:12px">No destination matches "' + esc(q) + '".</p>';
+    $('rtTotal').textContent = d.rows.length + ' destinations';
   }
+
+  // ---- Add, edit and remove a destination ----
+  function rtParishes() {
+    var list = RT_PARISHES.slice();
+    rt.data.rows.forEach(function (r) { if (list.indexOf(r[1]) < 0) list.push(r[1]); });
+    return list;
+  }
+  // Put row i in its parish group, in A to Z order, and return where it went.
+  function rtPlace(i) {
+    var rows = rt.data.rows, r = rows.splice(i, 1)[0], s = rt.src.splice(i, 1)[0], at = -1, last = -1;
+    rows.forEach(function (x, k) { if (x[1] === r[1]) { last = k; if (at < 0 && x[0].localeCompare(r[0], 'en', { sensitivity: 'base' }) > 0) at = k; } });
+    if (at < 0) at = last >= 0 ? last + 1 : rows.length;
+    rows.splice(at, 0, r); rt.src.splice(at, 0, s); return at;
+  }
+  function rtFormOpen(i) {
+    var d = rt.data, isNew = i < 0, r = isNew ? ['', 'St. George', d.origins.map(function () { return null; })] : d.rows[i];
+    var area = !isNew && RT_AREA_ROWS.indexOf(r[0]) >= 0, used = !isNew && rt.used[r[0]];
+    rt.form = { i: i, fares: JSON.parse(JSON.stringify(r[2])), area: area, used: used };
+    var h = '<h4>' + (isNew ? 'Add a destination' : 'Edit ' + esc(r[0])) + '</h4>' +
+      '<div class="two"><div><label for="dfName">Name</label><input type="text" id="dfName" maxlength="60" value="' + esc(r[0]) + '" placeholder="For example: Mardigras, St. David"' + (area ? ' disabled' : '') + '></div>' +
+      '<div><label for="dfParish">Parish</label><select id="dfParish"' + (area ? ' disabled' : '') + '>' + rtParishes().map(function (p) { return '<option' + (p === r[1] ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select></div></div>' +
+      '<label>Fares for 1 to 2 passengers, from each pickup area</label>' +
+      '<div class="rrow head"><span>Pickup area</span><span>EC$</span><span>US$</span></div>' +
+      d.origins.map(function (o, c) {
+        var f = rt.form.fares[c];
+        return '<div class="rrow"><div><b>' + esc(o) + '</b></div>' + (f === 0 ? '<span class="same">Same area</span>'
+          : money('EC$', '', f ? f[0] : null).replace('data-k=""', 'data-df="' + c + '.0"') + money('US$', '', f ? f[1] : null).replace('data-k=""', 'data-df="' + c + '.1"')) + '</div>';
+      }).join('') +
+      '<p class="note">Leave a pickup area empty to show "Ask for the rate" for that trip; the guest is then asked to request a quote. The US$ price fills in by itself.</p>' +
+      (area ? '<p class="note">' + esc(r[0]) + ' is also a pickup area in the booking bar, so its name and parish stay as they are and it cannot be removed. Its fares can be changed.</p>' : '') +
+      (used ? '<p class="note">A card or button on the website (' + esc(used.join(', ')) + ') opens the booking bar with this destination, so it cannot be removed. If you rename it, the link follows the new name when you publish; change the words on the card in <b>Edit the website</b>.</p>' : '') +
+      '<div class="dact"><button type="button" class="btn btn-peach btn-sm" id="dfSave">' + (isNew ? 'Add to the list' : 'Save changes') + '</button>' +
+      '<button type="button" class="btn btn-line btn-sm" id="dfCancel">Cancel</button><span class="sp"></span>' +
+      (isNew || area || used ? '' : '<button type="button" class="del" id="dfDel">Remove destination</button>') + '</div>' +
+      '<div class="msg err" id="dfMsg" role="alert"></div>';
+    var box = $('rtDest'); box.innerHTML = h; box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!area) $('dfName').focus();
+  }
+  function rtFormClose() { rt.form = null; $('rtDest').hidden = true; $('rtDest').innerHTML = ''; }
+  function rtFlash(i) {
+    var row = $('rtList').querySelector('[data-i="' + i + '"]'); if (!row) return;
+    row.classList.add('just'); row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(function () { row.classList.remove('just'); }, 1800);
+  }
+  $('rtAdd').addEventListener('click', function () { if (rt.ready && !rt.busy) rtFormOpen(-1); });
+  $('rtList').addEventListener('click', function (e) { var b = e.target.closest('[data-row]'); if (b && rt.ready && !rt.busy) rtFormOpen(+b.dataset.row); });
+  $('rtDest').addEventListener('input', function (e) {
+    var inp = e.target, k = inp.dataset && inp.dataset.df; if (!k || !rt.form) return;
+    var p = k.split('.'), c = +p[0], v = rtVal(inp), f = rt.form.fares[c], other = $('rtDest').querySelector('[data-df="' + c + '.' + (p[1] === '0' ? 1 : 0) + '"]');
+    var bad = v !== v || v === 0;
+    if (!bad && p[1] === '1' && v !== null && !(f && f[0])) bad = true;      // US$ without an EC$ price
+    inp.classList.toggle('bad', !!bad); if (bad) return;
+    if (p[1] === '0') { rt.form.fares[c] = v === null ? null : [v, WJRRates.usFor(v)]; other.value = v === null ? '' : WJRRates.usFor(v); other.classList.remove('bad'); }
+    else if (f) f[1] = v === null ? WJRRates.usFor(f[0]) : v;
+  });
+  $('rtDest').addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t || !rt.form || rt.busy) return;
+    var F = rt.form, d = rt.data, msg = $('dfMsg');
+    if (t.id === 'dfCancel') { rtFormClose(); return; }
+    if (t.id === 'dfDel') {
+      if (!t.classList.contains('sure')) { t.classList.add('sure'); t.textContent = 'Press again to remove'; return; }
+      var gone = d.rows[F.i][0];
+      d.rows.splice(F.i, 1); rt.src.splice(F.i, 1); rtFormClose(); rtList(); rtCount();
+      $('rtMsg').className = 'msg'; $('rtMsg').textContent = gone + ' removed from the list. Press Publish prices to take it off the website, or Undo changes to bring it back.';
+      return;
+    }
+    if (t.id !== 'dfSave') return;
+    if ($('rtDest').querySelector('input.bad')) { msg.textContent = 'Check the price marked in red.'; return; }
+    var name = F.area ? d.rows[F.i][0] : $('dfName').value.replace(/\s+/g, ' ').trim(), parish = F.area ? d.rows[F.i][1] : $('dfParish').value;
+    if (!name) { msg.textContent = 'Type the name of the destination.'; $('dfName').focus(); return; }
+    if (/^other place/i.test(name)) { msg.textContent = 'Choose a different name.'; return; }
+    var clash = d.rows.some(function (r, k) { return k !== F.i && r[0].toLowerCase() === name.toLowerCase(); });
+    if (clash) { msg.textContent = name + ' is already on the list.'; $('dfName').focus(); return; }
+    var i;
+    if (F.i < 0) { d.rows.push([name, parish, F.fares]); rt.src.push(-1); i = rtPlace(d.rows.length - 1); }
+    else {
+      var r = d.rows[F.i], moved = r[0] !== name || r[1] !== parish;
+      r[0] = name; r[1] = parish; r[2] = F.fares; i = moved ? rtPlace(F.i) : F.i;
+    }
+    rtFormClose(); $('rtFind').value = ''; rtList(); rtCount(); rtFlash(i);
+    $('rtMsg').className = 'msg'; $('rtMsg').textContent = name + (F.i < 0 ? ' added' : ' saved') + '. Press Publish prices to put it on the website.';
+  });
   function rtChanges() {
     var n = 0, o = JSON.parse(rt.orig), oc = JSON.parse(rt.origCars), d = rt.data, J = JSON.stringify;
-    d.rows.forEach(function (r, i) { r[2].forEach(function (f, c) { if (J(f) !== J(o.rows[i][2][c])) n++; }); });
+    var kept = 0;
+    d.rows.forEach(function (r, i) {
+      var s = rt.src[i], or = s >= 0 ? o.rows[s] : null;
+      if (!or) { n++; return; }                         // added
+      kept++; if (r[0] !== or[0] || r[1] !== or[1]) n++;   // renamed or moved to another parish
+      r[2].forEach(function (f, c) { if (J(f) !== J(or[2][c])) n++; });
+    });
+    n += o.rows.length - kept;                          // removed
     ['airport', 'extraPassenger', 'stop'].forEach(function (k) { if (d.fees[k] !== o.fees[k]) n++; });
     ['half', 'full', 'extra'].forEach(function (k) { if (J(d.tours[k]) !== J(o.tours[k])) n++; });
     rt.cars.forEach(function (c, i) { if (c.daily !== oc[i].daily || c.weekly !== oc[i].weekly) n++; });
     return n;
   }
-  function rtBad() { return document.querySelectorAll('#rateCard input.bad').length; }
+  function rtBad() { return document.querySelectorAll('#rateCard input.bad:not([data-df])').length; }
   function rtCount() {
     var n = rt.ready ? rtChanges() : 0, bad = rtBad();
-    $('rtCount').textContent = bad ? 'Check the price marked in red' : (n ? n + (n === 1 ? ' price changed' : ' prices changed') + ', not published yet' : 'No changes yet');
+    $('rtCount').textContent = bad ? 'Check the price marked in red' : (n ? n + (n === 1 ? ' change' : ' changes') + ', not published yet' : 'No changes yet');
     $('rtSave').disabled = !n || !!bad || rt.busy; $('rtUndo').disabled = !n || rt.busy;
     return n;
   }
@@ -1193,8 +1317,8 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
           if (ec === null && v !== null) { inp.classList.add('bad'); rtCount(); return; }   // US$ without an EC$ price
         }
         row[rt.col] = ec === null ? null : [ec, us === null ? WJRRates.usFor(ec) : us];
-        var o = JSON.parse(rt.orig).rows[+p[1]][2][rt.col];
-        [inp, other].forEach(function (x) { if (x) { var j = +x.dataset.k.split('.')[2], cur = row[rt.col] ? row[rt.col][j] : null; x.classList.toggle('chg', (o ? o[j] : null) !== cur); } });
+        var orow = rtOrigRow(+p[1]), o = orow ? orow[2][rt.col] : null;
+        [inp, other].forEach(function (x) { if (x) { var j = +x.dataset.k.split('.')[2], cur = row[rt.col] ? row[rt.col][j] : null; x.classList.toggle('chg', !!orow && (o ? o[j] : null) !== cur); } });
         rtCount(); return;
       }
       var parts = k.split('.'), base = parts[0] === 'car' ? JSON.parse(rt.origCars)[+parts[1]][parts[2]] : parts[0] === 'fee' ? JSON.parse(rt.orig).fees[parts[1]] : JSON.parse(rt.orig).tours[parts[1]][parts[2]];
@@ -1203,7 +1327,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
     rtCount();
   });
   $('rtUndo').addEventListener('click', function () {
-    rt.data = JSON.parse(rt.orig); rt.cars = JSON.parse(rt.origCars);
+    rt.data = JSON.parse(rt.orig); rt.cars = JSON.parse(rt.origCars); rtResetSrc(); rtFormClose();
     $('rtMsg').className = 'msg'; $('rtMsg').textContent = 'Changes undone.'; rtDraw();
   });
   // Read a file from GitHub, change it, and save it back (tries again if it changed in the meantime).
@@ -1222,11 +1346,13 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
     var m = $('rtMsg'), d = JSON.parse(JSON.stringify(rt.data)), cars = JSON.parse(JSON.stringify(rt.cars)), stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
     d.updated = window.WJRVisits ? WJRVisits.today() : new Date().toISOString().slice(0, 10);
     function bust(src) { return src.replace(/(js\/(?:fares|rentals)\.js)\?v=\d+/g, '$1?v=' + stamp); }
+    var o = JSON.parse(rt.orig), renames = {};       // old name -> new name, so links on the pages follow a renamed destination
+    d.rows.forEach(function (r, i) { var s = rt.src[i]; if (s >= 0 && o.rows[s][0] !== r[0]) renames[o.rows[s][0]] = r[0]; });
     var steps = [
       ['js/fares.js', function () { return WJRRates.faresFile(d); }, 'Taxi fares, charges and tour prices updated'],
       ['js/rentals.js', function (src) { return WJRRates.patchRentals(src, cars); }, 'Car rental rates updated']
     ].concat(RT_PAGES.map(function (p) {
-      return [p, function (src) { return bust(WJRRates.syncPage(src, d, cars)); }, 'Prices updated: ' + PAGE_NAMES[p]];
+      return [p, function (src) { return bust(WJRRates.syncPage(src, d, cars, renames)); }, 'Prices updated: ' + PAGE_NAMES[p]];
     }));
     var i = 0;
     function next() {
@@ -1235,7 +1361,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
       return rtWrite(s[0], s[1], s[2]).then(next);
     }
     next().then(function () {
-      rt.data = d; rt.orig = JSON.stringify(d); rt.origCars = JSON.stringify(cars); rt.busy = false;
+      rt.data = d; rt.orig = JSON.stringify(d); rt.origCars = JSON.stringify(cars); rt.busy = false; rtResetSrc(); rtFormClose(); rtFindUsed();
       cars.forEach(function (c) { var x = carObj(c.id); if (x) { x.daily = c.daily; x.weekly = c.weekly; } });   // booking estimates on this page
       rtWhen(); rtDraw(); if (typeof estimate === 'function') estimate();
       m.className = 'msg ok'; m.textContent = 'Published. The new prices show on the website within a few minutes (refresh the page to see them).';
