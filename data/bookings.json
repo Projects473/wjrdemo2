@@ -56,9 +56,16 @@
       "start": "2026-11-05",
       "end": "2026-11-09",
       "example": true
+    },
+    {
+      "id": "Lm3OxYqi",
+      "car": "raize",
+      "start": "2027-01-22",
+      "end": "2027-01-31",
+      "p": "fwzIknWe8HnPPjhYvLrVG4cBv5Go6LuCGoCUyv65ji6BocBAhHnNZpdl6A2SE6vYwcuE/XMfNVc5oLnOgpnE6tILkJ3mWhLO9muQizLB5Hz6Vd47KOP/JttdchEXbrJXksgvLEiaZY8n6/kk9Ir1SxVCIWgB6o4px0GMvwxDi/MXh1PXnV/RurH+A8y4jso+tg=="
     }
   ],
   "salt": "iOdZji66nlfaQvGV/D3t9Q==",
   "check": "hw5mSWBZCraJq3ah931/RpJrwNoIfpG3mJ7nbL+6rad6Qrl9xc6OdA==",
-  "updated": "2026-12-09T15:51:46.115Z"
+  "updated": "2026-12-10T00:40:22.454Z"
 }
