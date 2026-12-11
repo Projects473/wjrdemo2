@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261211-120322-0-dsc00962.jpg",
+      "type": "image",
+      "caption": "The majestic Royal Mt. Carmel Waterfall",
+      "date": "2026-12-11"
+    },
+    {
       "src": "assets/gallery/20261211-120239-0-dsc00686.jpg",
       "type": "image",
       "caption": "The serene Annandale Waterfall",
