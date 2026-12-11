@@ -1,7 +1,28 @@
 {
   "items": [
-    { "src": "assets/gallery/grenada-flag.jpg", "type": "image", "caption": "Flying the Grenada flag on the coast", "date": "2026-10-28" },
-    { "src": "assets/gallery/grand-anse-beach.jpg", "type": "image", "caption": "Grand Anse Beach, looking across the bay to St. George's", "date": "2026-10-28" },
-    { "src": "assets/gallery/beach-palms.jpg", "type": "image", "caption": "Palm trees on a quiet Grenada beach", "date": "2026-10-28" }
+    {
+      "src": "assets/gallery/20261211-115749-0-img-20261210-wa0007.jpg",
+      "type": "image",
+      "caption": "Monkeying around at the Grand Etang National Park",
+      "date": "2026-12-11"
+    },
+    {
+      "src": "assets/gallery/grenada-flag.jpg",
+      "type": "image",
+      "caption": "Flying the Grenada flag on the coast",
+      "date": "2026-10-28"
+    },
+    {
+      "src": "assets/gallery/grand-anse-beach.jpg",
+      "type": "image",
+      "caption": "Grand Anse Beach, looking across the bay to St. George's",
+      "date": "2026-10-28"
+    },
+    {
+      "src": "assets/gallery/beach-palms.jpg",
+      "type": "image",
+      "caption": "Palm trees on a quiet Grenada beach",
+      "date": "2026-10-28"
+    }
   ]
 }
