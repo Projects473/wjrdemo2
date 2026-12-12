@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261212-174230-0-6162.jpg",
+      "type": "image",
+      "caption": "Cheeky monkeys",
+      "date": "2026-12-12"
+    },
+    {
       "src": "assets/gallery/20261212-173920-0-6165.jpg",
       "type": "image",
       "caption": "The new Grand Etang Lake viewing platform",
