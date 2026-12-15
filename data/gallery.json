@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261215-165305-0-dsc01714.jpg",
+      "type": "image",
+      "caption": "Monkey on the road",
+      "date": "2026-12-15"
+    },
+    {
       "src": "assets/gallery/20261215-165118-0-whatsapp-image-2024-09-07-at-22-27-06-fc.jpg",
       "type": "image",
       "caption": "Saint George's, Grenada",
