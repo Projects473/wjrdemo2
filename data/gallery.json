@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261215-102906-0-dsc04702.jpg",
+      "type": "image",
+      "caption": "Placid Lake Antoine, St. Patrick",
+      "date": "2026-12-15"
+    },
+    {
       "src": "assets/gallery/20261215-102753-0-dsc09909.jpg",
       "type": "image",
       "caption": "Another Mona Monkey, Grand Etang National Park",
