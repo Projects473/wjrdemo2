@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261217-121621-0-img-20211228-121506-1.jpg",
+      "type": "image",
+      "caption": "Duquense Bay, St. Mark",
+      "date": "2026-12-17"
+    },
+    {
       "src": "assets/gallery/20261217-121402-0-img-20220415-194004.jpg",
       "type": "image",
       "caption": "Seven Sisters Waterfalls",
