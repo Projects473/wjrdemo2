@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261217-103951-0-dsc00064.jpg",
+      "type": "image",
+      "caption": "Sunset over Saint George's",
+      "date": "2026-12-17"
+    },
+    {
       "src": "assets/gallery/20261215-165305-0-dsc01714.jpg",
       "type": "image",
       "caption": "Monkey on the road",
