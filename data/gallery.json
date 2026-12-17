@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "assets/gallery/20261217-121402-0-img-20220415-194004.jpg",
+      "type": "image",
+      "caption": "Seven Sisters Waterfalls",
+      "date": "2026-12-17"
+    },
+    {
       "src": "assets/gallery/20261217-103951-0-dsc00064.jpg",
       "type": "image",
       "caption": "Sunset over Saint George's",
