@@ -58,6 +58,13 @@
       "example": true
     },
     {
+      "id": "jcIfgJuv",
+      "car": "raize",
+      "start": "2026-12-17",
+      "end": "2026-12-21",
+      "p": "KF0HWQ/U6T3Zgc32r+cnKGEOiBbXD4MjoLFMZjYGXwg5Vs+hxi5LLip8/F7P2rkQfXvriqVTQoJQS2RdDkVdl74jg4r8xoMORVU1TCNzYaThuZTTXyJAfNbEbrzsI8sIKjceVmmcql7sxhvBU58C9QAi9ZDyXVPVwtrf385fGykDgJRk+DkOz6mDIQX5HCqPX+o="
+    },
+    {
       "id": "58VskDxc",
       "car": "raize",
       "start": "2026-12-26",
@@ -74,5 +81,5 @@
   ],
   "salt": "iOdZji66nlfaQvGV/D3t9Q==",
   "check": "hw5mSWBZCraJq3ah931/RpJrwNoIfpG3mJ7nbL+6rad6Qrl9xc6OdA==",
-  "updated": "2026-12-17T14:54:46.715Z"
+  "updated": "2026-12-17T17:16:37.085Z"
 }
