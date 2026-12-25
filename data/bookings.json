@@ -79,6 +79,13 @@
       "p": "toKg2sSwlt0bXRSSiidEqsXCBtNCmiU1lGyyBnz+VE6OJjzwsvXtPa3XIYG/DZ1dCTSuZiudKS8dAVnBbn4W3yn+ZY9oz8qT1VrV1/SJlZYYw/8hxcNFIZ8Zo8zicQfamgbIn85Uwv5ikqHWkBSX4BWKERbHvlBZ2ei9/xouPvgJ2O+hRYiY+KVTNcXiNtQHPsnJ"
     },
     {
+      "id": "3YzEZxgI",
+      "car": "vezel",
+      "start": "2026-12-25",
+      "end": "2026-12-27",
+      "p": "OkfmJN557VTOJsgsZTkSfF9SC9xSZgS0y8ojQCZ9VbI1J0OWdEze58gIuOY6/STafh1c+6YZzcrX6sD3Hw7+3bYdyZuz3RCXdbK1wEPJGD6Sg08t6XxLVRtdUysDGSRtuL9+S6398hQZdWqsNuC/vaJRCFoHYtbC4sZEvgaaY8e1lDMjE2/C8+HRBBJM16lw++mdKWH/qdAczM8="
+    },
+    {
       "id": "58VskDxc",
       "car": "raize",
       "start": "2026-12-26",
@@ -95,5 +102,5 @@
   ],
   "salt": "iOdZji66nlfaQvGV/D3t9Q==",
   "check": "hw5mSWBZCraJq3ah931/RpJrwNoIfpG3mJ7nbL+6rad6Qrl9xc6OdA==",
-  "updated": "2026-12-24T18:46:03.752Z"
+  "updated": "2026-12-25T13:00:19.694Z"
 }
