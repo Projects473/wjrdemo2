@@ -55,7 +55,7 @@ The six pairs are `[EC$, US$]` from each pickup area, in this order: Umbrellas /
 
 The footer of every page shows how many visitors the site has had, and `admin.html` shows **Website visitors**: today, this month, all time and the last 14 days. Each phone or computer counts once a day (Grenada time), so moving between pages or reloading does not add to the number. Devices that have signed in to `admin.html` are not counted, and neither are pages opened in the website editor.
 
-The numbers are kept by [Abacus](https://abacus.jasoncameron.dev), a free counting service with no account, under the name `wjrtransport.com` (counters `total`, `d-YYYY-MM-DD` and `m-YYYY-MM`). A counter that is not used for 6 months is removed by the service. If the service cannot be reached, the footer counter stays hidden and the site works as normal. The code is in `js/visits.js`.
+The numbers are kept by [Abacus](https://abacus.jasoncameron.dev), a free counting service with no account, under the name `wjrtransport.com` (counters `total`, `d-YYYY-MM-DD` and `m-YYYY-MM`). A counter that is not used for 6 months is removed by the service. The three are added in order (total, month, day), so the month cannot run ahead of the all-time total. If the service cannot be reached, the footer counter stays hidden and the site works as normal. The code is in `js/visits.js`.
 
 ## Rental rates and the availability calendar
 

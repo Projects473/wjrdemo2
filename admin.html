@@ -357,7 +357,7 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
 
 <script src="js/rentals.js?v=202612101100"></script>
 <script src="js/rates-admin.js?v=202612101100"></script>
-<script src="js/visits.js?v=202612101100"></script>
+<script src="js/visits.js?v=202612271500"></script>
 <script>
 (function () {
   var R = window.WJR_RENTALS, G = R.github || {};
@@ -1100,10 +1100,10 @@ input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-
     Promise.all([WJRVisits.get('total'), WJRVisits.get('m-' + today.slice(0, 7))].concat(days.map(function (d) { return WJRVisits.get('d-' + d); })))
       .then(function (v) {
         var per = v.slice(2), top = Math.max.apply(null, per.concat([1]));
-        $('vTotal').textContent = fmt(v[0]); $('vMonth').textContent = fmt(v[1]); $('vToday').textContent = fmt(per[13]);
+        $('vTotal').textContent = fmt(WJRVisits.allTime(v[0], v[1])); $('vMonth').textContent = fmt(v[1]); $('vToday').textContent = fmt(per[13]);
         $('vBars').innerHTML = per.map(function (n, i) {
           var d = new Date(days[i] + 'T12:00:00Z'), lab = i === 13 ? 'Today' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-          return '<div' + (i === 13 ? ' class="now"' : '') + ' title="' + lab + ': ' + n + '"><em>' + (n || '') + '</em><i style="height:' + Math.round(n / top * 72) + 'px"></i><small>' + (i % 2 && i !== 13 ? '' : lab) + '</small></div>';
+          return '<div' + (i === 13 ? ' class="now"' : '') + ' title="' + lab + ': ' + n + '"><em>' + (n || '') + '</em><i style="height:' + Math.round(n / top * 72) + 'px"></i><small>' + (i % 2 ? lab : '&nbsp;') + '</small></div>';
         }).join('');
       })
       .catch(function () { $('visNote').className = 'status err'; $('visNote').textContent = 'The visitor numbers could not be loaded just now. Press Refresh to try again.'; });
