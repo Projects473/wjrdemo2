@@ -100,6 +100,13 @@
       "p": "CO79QSdImBVZ1wXhoL3WdQ9YKpXVgUInuFMNRA5YEFhW9TuY9CQdVPVRMImOYtOfmH0uDp9knTjohjQoO/sn0l8g+soVKpE8EqWA4Gc39KXPIruOFf0+Evm+DNpfapLFc2YWWKj/wSgyXqaEVUArGHBymJBWLCaDMW9EX7yPcEyaKzn5ppwCE+eKtSg="
     },
     {
+      "id": "qf1DqdMU",
+      "car": "ignis",
+      "start": "2026-12-29",
+      "end": "2027-01-02",
+      "p": "VNhY+bysHKX4hUKchzcuUzAQeK3y6+/rG5BhZA0xVm9sHxgELnw6+oqyOhdcZjYAa1meLCDHPv7uHQ4gx96u5XQeqihVz7DAnUONFN2HDgTJZUMncj/pcCh74k1gywPHzQ2lfW77QbNKVcSAAp9ufJniaLZa5gduxONVzRmhWDDZVG15cOVPT65/nPE="
+    },
+    {
       "id": "Lm3OxYqi",
       "car": "raize",
       "start": "2027-01-22",
@@ -109,5 +116,5 @@
   ],
   "salt": "iOdZji66nlfaQvGV/D3t9Q==",
   "check": "hw5mSWBZCraJq3ah931/RpJrwNoIfpG3mJ7nbL+6rad6Qrl9xc6OdA==",
-  "updated": "2026-12-29T23:38:12.615Z"
+  "updated": "2026-12-29T23:39:32.867Z"
 }
