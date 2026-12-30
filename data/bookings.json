@@ -107,6 +107,13 @@
       "p": "VNhY+bysHKX4hUKchzcuUzAQeK3y6+/rG5BhZA0xVm9sHxgELnw6+oqyOhdcZjYAa1meLCDHPv7uHQ4gx96u5XQeqihVz7DAnUONFN2HDgTJZUMncj/pcCh74k1gywPHzQ2lfW77QbNKVcSAAp9ufJniaLZa5gduxONVzRmhWDDZVG15cOVPT65/nPE="
     },
     {
+      "id": "1zklzTct",
+      "car": "vezel",
+      "start": "2026-12-30",
+      "end": "2027-01-06",
+      "p": "QEeiO9tlllnpePTmpiXrwQQ8/Yb0qMvs0dNmXIDY8sXk5zau9u6Y5nY+Rn5FpsxIGM9ZTyrdeANV3HI9MYS0/ZItjSH3BFB8XFLfw1qpgiwK0vgVt7oPow2uoNYQiZvEclsczPZ98C3pLgM8Q/ZABL/InqoslzOBcb6hCKhJoa5/3NWy4wgeMYpVHRZfWQ=="
+    },
+    {
       "id": "Lm3OxYqi",
       "car": "raize",
       "start": "2027-01-22",
@@ -116,5 +123,5 @@
   ],
   "salt": "iOdZji66nlfaQvGV/D3t9Q==",
   "check": "hw5mSWBZCraJq3ah931/RpJrwNoIfpG3mJ7nbL+6rad6Qrl9xc6OdA==",
-  "updated": "2026-12-29T23:39:32.867Z"
+  "updated": "2026-12-30T19:42:49.553Z"
 }
